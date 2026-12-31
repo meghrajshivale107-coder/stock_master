@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
+.fade { animation: fadein .3s ease; }
+body { @apply bg-slate-50 text-slate-800 antialiased; font-family: Inter, system-ui, 'Segoe UI', sans-serif; }
+.card { @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm; }
+.btn { @apply inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-teal-800 px-5 py-3 text-base font-medium text-white hover:bg-teal-700 disabled:opacity-50; }
+.btn2 { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white min-h-[44px] px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50; }
+.inp { @apply min-h-[44px] w-full rounded-xl border border-slate-300 px-3 py-2 text-base outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100; }
+.lbl { @apply mb-1 block text-xs font-medium text-slate-600; }
+th { @apply px-3 py-2 text-left text-xs font-semibold uppercase text-slate-500; }
+td { @apply px-3 py-2 text-sm; }
+
+/* Phones: show table rows as cards, so nothing needs sideways scrolling */
+@media (max-width: 767px) {
+  .rtable, .rtable tbody, .rtable tr, .rtable td { display: block; width: 100%; }
+  .rtable thead { display: none; }
+  .rtable tr { padding: 0.5rem 0; }
+  .rtable td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+  .rtable td[data-label]::before { content: attr(data-label); font-weight: 600; color: #64748b; text-align: left; }
+}
